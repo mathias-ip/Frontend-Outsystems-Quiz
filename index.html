@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OutSystems Frontend Certification Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .category-badge {
+            background: #764ba2;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1.05em;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .reset-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .answers-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px solid #667eea;
+        }
+
+        .answers-title {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .answer-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #28a745;
+        }
+
+        .answer-item.incorrect {
+            border-left-color: #dc3545;
+        }
+
+        .answer-question {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .answer-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .your-answer {
+            color: #dc3545;
+        }
+
+        .correct-answer {
+            color: #28a745;
+        }
+
+        .score-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-summary h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .score-summary p {
+            font-size: 1.2em;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 OutSystems Frontend Certification Quiz</h1>
+            <p class="subtitle">Test your knowledge across 8 key areas</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <form id="quizForm">
+            <div id="questionsContainer"></div>
+            
+            <div class="button-container">
+                <button type="submit" class="submit-btn">Submit Quiz</button>
+                <button type="button" class="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
+            </div>
+        </form>
+
+        <div id="answersSection" class="answers-section hidden">
+            <div id="scoreSummary"></div>
+            <h2 class="answers-title">📋 Answer Key</h2>
+            <div id="answersContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz questions data structure
+        const allQuestions = {
+            frontendArchitecture: [
+                {
+                    question: "What is the base of all user interfaces in OutSystems?",
+                    options: ["Service Studio", "OutSystems UI Framework", "Integration Studio", "LifeTime Console"],
+                    correct: 1,
+                    category: "Front-end Architecture"
+                },
+                {
+                    question: "In OutSystems theme architecture, what is the correct inheritance order from base to specific?",
+                    options: [
+                        "Module Theme → Base Theme → UI Flow Theme → Screen",
+                        "Base Theme → Custom Theme → Module Theme → UI Flow Theme",
+                        "Screen → UI Flow Theme → Module Theme → Base Theme",
+                        "Custom Theme → Base Theme → Screen → Module Theme"
+                    ],
+                    correct: 1,
+                    category: "Front-end Architecture"
+                },
+                {
+                    question: "What are the main components of the OutSystems UI Architecture?",
+                    options: [
+                        "Modules, Entities, and Actions only",
+                        "UI Framework, Screen Templates, Custom Templates, Style Guide, and Applications",
+                        "Themes, CSS, and HTML only",
+                        "Blocks, Screens, and Widgets only"
+                    ],
+                    correct: 1,
+                    category: "Front-end Architecture"
+                },
+                {
+                    question: "Which of the following is NOT a component of the OutSystems UI Architecture?",
+                    options: ["Built-in Screen Templates", "Custom Application Templates", "Database Tables", "Style Guide"],
+                    correct: 2,
+                    category: "Front-end Architecture"
+                },
+                {
+                    question: "What is the purpose of a Style Guide in OutSystems UI architecture?",
+                    options: [
+                        "To compile CSS into JavaScript",
+                        "To ensure brand consistency, maintain UI consistency, and optimize development",
+                        "To debug application errors",
+                        "To manage database connections"
+                    ],
+                    correct: 1,
+                    category: "Front-end Architecture"
+                },
+                {
+                    question: "In a theme architecture, which component provides pre-built UI components and responsive screen templates?",
+                    options: ["Service Studio", "OutSystems UI Framework", "LifeTime", "Integration Studio"],
+                    correct: 1,
+                    category: "Front-end Architecture"
+                },
+                {
+                    question: "What differentiates Mobile and Web theme architectures?",
+                    options: [
+                        "Mobile themes use simpler structure with Content, HeaderLeft, HeaderRight placeholders",
+                        "Web themes don't support CSS",
+                        "Mobile themes require more blocks than web themes",
+                        "There is no difference between them"
+                    ],
+                    correct: 0,
+                    category: "Front-end Architecture"
+                },
+                {
+                    question: "What is the main purpose of creating Custom Application Templates?",
+                    options: [
+                        "To replace the OutSystems UI Framework",
+                        "To create brand-specific customization based on OutSystems UI",
+                        "To develop database structures",
+                        "To write server-side logic"
+                    ],
+                    correct: 1,
+                    category: "Front-end Architecture"
+                }
+            ],
+            cssBestPractices: [
+                {
+                    question: "What is the highest priority CSS style in OutSystems?",
+                    options: ["Theme style sheet", "Block style sheet", "Inline style", "System style sheet"],
+                    correct: 2,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "Why should you avoid using inline CSS in OutSystems?",
+                    options: [
+                        "It's the recommended approach",
+                        "It's not a good practice and harder to maintain",
+                        "It improves performance",
+                        "It's required by the platform"
+                    ],
+                    correct: 1,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "What is the correct CSS precedence order in OutSystems (from lowest to highest)?",
+                    options: [
+                        "Inline → Theme → Screen → Block",
+                        "System → Block → Theme → Screen → Theme Extra → Styles Editor → Inline",
+                        "Block → System → Screen → Inline",
+                        "Theme → Block → Screen"
+                    ],
+                    correct: 1,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "Which CSS selector should you avoid using in OutSystems?",
+                    options: ["Class selectors", "ID selectors", "Element selectors", "Attribute selectors"],
+                    correct: 1,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "What is a best practice for CSS organization in OutSystems?",
+                    options: [
+                        "Use inline styles everywhere",
+                        "Centralize common CSS in theme stylesheet",
+                        "Never use CSS variables",
+                        "Avoid using class names"
+                    ],
+                    correct: 1,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "How should you apply static CSS classes in Mobile and Reactive Web apps?",
+                    options: [
+                        "Without quotes, separated by spaces",
+                        "With quotes, separated by spaces",
+                        "Using semicolons",
+                        "Using the style attribute only"
+                    ],
+                    correct: 1,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "Which of the following is a CSS best practice in OutSystems?",
+                    options: [
+                        "Use ID selectors for styling",
+                        "Apply inline styles for flexibility",
+                        "Use meaningful class names and follow naming conventions",
+                        "Avoid using the Style Sheet Editor"
+                    ],
+                    correct: 2,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "Where should you place common, reusable CSS classes?",
+                    options: ["Inline in elements", "In screen style sheets", "In the theme stylesheet", "In block style sheets"],
+                    correct: 2,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "What tool in Service Studio allows you to edit CSS code?",
+                    options: ["Entity Editor", "Style Sheet Editor", "Widget Editor", "Logic Editor"],
+                    correct: 1,
+                    category: "CSS Best Practices"
+                },
+                {
+                    question: "How can you open the Style Sheet Editor in Service Studio?",
+                    options: [
+                        "Only through the File menu",
+                        "Double-click Style Classes property or click CSS button in Main Editor toolbar",
+                        "Right-click any screen",
+                        "It opens automatically"
+                    ],
+                    correct: 1,
+                    category: "CSS Best Practices"
+                }
+            ],
+            cssClassesVariables: [
+                {
+                    question: "What is the benefit of using CSS variables in OutSystems?",
+                    options: [
+                        "They slow down the application",
+                        "They enable easy theme customization and ensure consistency",
+                        "They are required by the platform",
+                        "They replace all CSS classes"
+                    ],
+                    correct: 1,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "How do you define a global CSS variable?",
+                    options: [
+                        "In the body selector",
+                        "In the :root selector",
+                        "In each element",
+                        "In a JavaScript file"
+                    ],
+                    correct: 1,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "How do you reference a CSS variable in your stylesheet?",
+                    options: ["Using the var() function", "Using the get() function", "Using the css() function", "Using square brackets"],
+                    correct: 0,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "In Traditional Web apps, how should you apply static CSS classes?",
+                    options: [
+                        "With quotes, separated by spaces",
+                        "Without quotes, separated by spaces",
+                        "Using semicolons",
+                        "Using the style attribute"
+                    ],
+                    correct: 1,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "What is the correct syntax for using a CSS variable with a fallback value?",
+                    options: [
+                        "var(--primary-color, #007bff)",
+                        "var[--primary-color | #007bff]",
+                        "get(--primary-color default #007bff)",
+                        "css(--primary-color or #007bff)"
+                    ],
+                    correct: 0,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "Which CSS selector provides global scope for CSS variables?",
+                    options: ["body", ":root", "html", "*"],
+                    correct: 1,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "What should you NOT do when creating CSS variables?",
+                    options: [
+                        "Use descriptive names",
+                        "Group related variables",
+                        "Create variables for values used only once",
+                        "Document your variables"
+                    ],
+                    correct: 2,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "How can you apply CSS classes dynamically in OutSystems?",
+                    options: [
+                        "Using expressions in the Style Classes field",
+                        "CSS classes cannot be applied dynamically",
+                        "Only through JavaScript",
+                        "Using the style attribute"
+                    ],
+                    correct: 0,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "What is a best practice for naming CSS classes?",
+                    options: [
+                        "Use random names",
+                        "Use single letters",
+                        "Use descriptive names that indicate purpose or function",
+                        "Always use numbers"
+                    ],
+                    correct: 2,
+                    category: "CSS Classes and Variables"
+                },
+                {
+                    question: "Which CSS variable pattern is used for spacing?",
+                    options: [
+                        "--color-primary, --color-secondary",
+                        "--space-xs, --space-sm, --space-md",
+                        "--font-size-lg, --font-size-xl",
+                        "--line-height-base"
+                    ],
+                    correct: 1,
+                    category: "CSS Classes and Variables"
+                }
+            ],
+            usingJavaScript: [
+                {
+                    question: "What is the primary method for adding JavaScript code in OutSystems?",
+                    options: [
+                        "Inline in HTML",
+                        "Client actions with JavaScript nodes",
+                        "External files only",
+                        "Through database queries"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "When should you use JavaScript in OutSystems?",
+                    options: [
+                        "For all application logic",
+                        "Only when OutSystems native features are not sufficient",
+                        "Never, it's not supported",
+                        "For database operations"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "What are the supported jQuery versions in OutSystems 11 modules?",
+                    options: [
+                        "1.8.3 and 1.4.2 OS (being deprecated)",
+                        "Only 3.x versions",
+                        "jQuery is not supported",
+                        "2.x versions only"
+                    ],
+                    correct: 0,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "Where is the jQuery Version property set in an OutSystems module?",
+                    options: [
+                        "In each screen individually",
+                        "At the module level for all screens and blocks",
+                        "In the theme settings",
+                        "In each JavaScript node"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "In Reactive Web and Mobile apps, where can logic execute?",
+                    options: [
+                        "Only on the server",
+                        "Only on the client",
+                        "Both on the client and server",
+                        "In the database"
+                    ],
+                    correct: 2,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "What is a JavaScript best practice in OutSystems?",
+                    options: [
+                        "Use JavaScript for all application logic",
+                        "Keep code modular and reusable",
+                        "Never document JavaScript code",
+                        "Avoid error handling"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "Which of the following is a performance best practice for JavaScript?",
+                    options: [
+                        "Query the DOM repeatedly",
+                        "Minimize DOM manipulation and batch updates",
+                        "Never cache DOM references",
+                        "Make frequent server calls"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "How should you include external JavaScript libraries in OutSystems?",
+                    options: [
+                        "JavaScript libraries cannot be used",
+                        "Use the Script element to reference files or upload as resources",
+                        "Only through inline code",
+                        "They are automatically included"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "What should you consider when client-side logic needs to execute server-side logic?",
+                    options: [
+                        "It happens instantly with no considerations",
+                        "The device must be online and will make a server request",
+                        "It's not possible in OutSystems",
+                        "It only works in Traditional Web"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "What is a best practice for JavaScript error handling?",
+                    options: [
+                        "Ignore errors",
+                        "Implement proper error handling and provide meaningful error messages",
+                        "Only log errors to console",
+                        "Let errors crash the application"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "When integrating JavaScript with OutSystems, how can you pass data?",
+                    options: [
+                        "Data cannot be passed",
+                        "Using $parameters and $actions",
+                        "Only through global variables",
+                        "Through database tables only"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "What is recommended for JavaScript code organization?",
+                    options: [
+                        "Write all code in one large function",
+                        "Minimize global variables and use appropriate scoping",
+                        "Use only global variables",
+                        "Avoid using functions"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "Which JavaScript naming convention is recommended for variables and functions?",
+                    options: ["UPPER_CASE", "camelCase", "kebab-case", "snake_case"],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "What should you do to prevent memory leaks in JavaScript?",
+                    options: [
+                        "Never remove event listeners",
+                        "Remove event listeners when no longer needed and clean up resources",
+                        "Use as many closures as possible",
+                        "Avoid using variables"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "What is an advantage of using client actions for JavaScript in OutSystems?",
+                    options: [
+                        "They cannot be reused",
+                        "They can be called from screens, blocks, or other client actions",
+                        "They only work on the server",
+                        "They don't support parameters"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                },
+                {
+                    question: "When should you avoid using eval() or similar functions?",
+                    options: [
+                        "Never, they are recommended",
+                        "Always avoid them for security reasons",
+                        "Only in production",
+                        "Only in development"
+                    ],
+                    correct: 1,
+                    category: "Using JavaScript Code"
+                }
+            ],
+            patternsWidgets: [
+                {
+                    question: "What is the main purpose of using Patterns in OutSystems?",
+                    options: [
+                        "To write custom CSS",
+                        "To implement common UI patterns without programming CSS",
+                        "To create database structures",
+                        "To manage server logic"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "Can you customize OutSystems UI Patterns?",
+                    options: [
+                        "No, patterns cannot be modified",
+                        "Yes, through CSS, structure, or code changes",
+                        "Only through JavaScript",
+                        "Only by contacting OutSystems support"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What is the simplest way to customize a pattern's appearance?",
+                    options: [
+                        "Copy the entire pattern",
+                        "Create additional CSS to override the look",
+                        "Modify the core framework",
+                        "Use inline styles"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What happens when you copy a pattern to customize it?",
+                    options: [
+                        "It automatically updates with new OutSystems UI versions",
+                        "It will not be upgraded with OutSystems UI version updates",
+                        "It becomes part of the core framework",
+                        "It cannot be used in your application"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "From OutSystems 10 onward, what must you do to change a specific pattern?",
+                    options: [
+                        "Directly edit the UI framework module",
+                        "Copy it and make changes in your cloned version",
+                        "Contact OutSystems support",
+                        "It's not possible to change patterns"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "Where can you find the list of available patterns and their previews?",
+                    options: [
+                        "In Service Studio only",
+                        "At outsystemsui.outsystems.com",
+                        "In the database",
+                        "Patterns don't have previews"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "How can you check which version of OutSystems UI you are using?",
+                    options: [
+                        "Check the About screen",
+                        "Open Dependencies > In Use > Select OutSystemsUI",
+                        "Look at the browser console",
+                        "It's not possible to check"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What types of patterns does OutSystems UI framework include?",
+                    options: [
+                        "Only mobile patterns",
+                        "Mobile, Reactive, and Traditional Web patterns",
+                        "Only web patterns",
+                        "Only traditional web patterns"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What should you keep in mind when making code customizations to patterns?",
+                    options: [
+                        "They are always safe and supported",
+                        "They can make patterns behave unpredictably and are not officially supported",
+                        "They improve pattern performance",
+                        "They are required for all patterns"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What is a widget in OutSystems?",
+                    options: [
+                        "A database table",
+                        "A visual element that helps design and organize the UI",
+                        "A server action",
+                        "A file type"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "Where do widgets appear in Service Studio?",
+                    options: [
+                        "In the database tab",
+                        "In the toolbox on the left side",
+                        "In the logic tab only",
+                        "They don't appear in Service Studio"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "Which widget would you use to display data in rows and columns?",
+                    options: ["Container", "Table", "List", "Form"],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What is the purpose of a Container widget?",
+                    options: [
+                        "To store data",
+                        "To group other widgets and apply styles to them",
+                        "To execute logic",
+                        "To connect to databases"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "Which widget would you use to create reusable UI elements?",
+                    options: ["Button", "Block or Web Block", "Label", "Link"],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What widget displays one of two areas based on a Boolean condition?",
+                    options: ["Switch", "If Widget", "Radio Button", "Checkbox"],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "Which widgets are used for navigation or triggering actions?",
+                    options: ["Text and Label", "Button and Link", "Container and Block", "Table and List"],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What is the purpose of Input and Text Area widgets?",
+                    options: [
+                        "To display read-only data",
+                        "To take input from users",
+                        "To execute server logic",
+                        "To style other elements"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "Which widget would you use for yes/no input options?",
+                    options: ["Dropdown", "Checkbox", "Text Input", "Container"],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "What determines which widgets are available in your application?",
+                    options: [
+                        "The database configuration",
+                        "The app type (Mobile, Reactive Web, Traditional Web)",
+                        "The server settings",
+                        "All widgets are always available"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                },
+                {
+                    question: "How do you add widgets to screens in OutSystems?",
+                    options: [
+                        "By writing code manually",
+                        "By dragging them from the toolbox to UI Screens",
+                        "They are added automatically",
+                        "Through database scripts"
+                    ],
+                    correct: 1,
+                    category: "Patterns and Widgets"
+                }
+            ],
+            blocks: [
+                {
+                    question: "What is the main advantage of using Blocks in OutSystems?",
+                    options: [
+                        "Better database performance",
+                        "Improved reusability and maintainability of screen elements",
+                        "Faster server processing",
+                        "Reduced memory usage"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "What are the two types of blocks available in OutSystems?",
+                    options: [
+                        "Server Blocks and Client Blocks",
+                        "Blocks (Reactive/Mobile) and Web Blocks (Traditional Web)",
+                        "Static Blocks and Dynamic Blocks",
+                        "Local Blocks and Global Blocks"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "What are the two main stages of implementing blocks?",
+                    options: [
+                        "Design and Deploy",
+                        "Creation and Usage",
+                        "Build and Test",
+                        "Configure and Execute"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "How can a block communicate with its parent screen?",
+                    options: [
+                        "Through database tables",
+                        "By triggering an event that the parent can handle",
+                        "Blocks cannot communicate with parents",
+                        "Only through global variables"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "How can a parent screen communicate with a child block?",
+                    options: [
+                        "By sending email notifications",
+                        "By updating the input parameters of the child block",
+                        "Parents cannot communicate with child blocks",
+                        "Only through database queries"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "How do sibling blocks communicate with each other?",
+                    options: [
+                        "Directly through a shared connection",
+                        "Through the parent screen or block acting as intermediary",
+                        "They cannot communicate",
+                        "Only through server actions"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "If you update a block that is used in multiple screens, what happens?",
+                    options: [
+                        "You must update each screen individually",
+                        "Changes are automatically propagated to all screens",
+                        "The block stops working",
+                        "Only the first screen is updated"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "Can blocks be instantiated on other blocks?",
+                    options: [
+                        "No, only on screens",
+                        "Yes, blocks can be used in screens and other blocks",
+                        "Only in Traditional Web",
+                        "Only in Mobile apps"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "What can a block send together with an event to its parent?",
+                    options: ["Nothing", "Data", "Only error messages", "Database queries"],
+                    correct: 1,
+                    category: "Blocks"
+                },
+                {
+                    question: "What is a common use case for blocks mentioned in the documentation?",
+                    options: [
+                        "Database migrations",
+                        "Implementing reusable header and footer elements",
+                        "Server configuration",
+                        "User authentication only"
+                    ],
+                    correct: 1,
+                    category: "Blocks"
+                }
+            ],
+            themesTemplates: [
+                {
+                    question: "What does a Theme contain in OutSystems?",
+                    options: [
+                        "Database structures",
+                        "Details for visual presentation of the app",
+                        "Server logic",
+                        "Integration APIs"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "What happens when you change a module's Theme?",
+                    options: [
+                        "The database schema changes",
+                        "The visual appearance of your app changes",
+                        "Server logic is modified",
+                        "Nothing happens"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "What do UI Flows and Screens inherit by default?",
+                    options: [
+                        "Database connections",
+                        "The module's default theme",
+                        "Server configurations",
+                        "JavaScript libraries"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "Where are the default OutSystems Themes located?",
+                    options: [
+                        "In the database",
+                        "As part of the OutSystems UI framework",
+                        "In external files",
+                        "In LifeTime"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "What is the required placeholder for a Layout block in web applications?",
+                    options: ["Title", "MainContent", "Header", "Footer"],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "Which blocks are required for a Blank Screen in a web application?",
+                    options: [
+                        "Only Layout",
+                        "Layout, Header, Menu, and Footer",
+                        "Info Balloon and Pop-up Editor",
+                        "Only Email block"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "How can you create a Theme without any styles?",
+                    options: [
+                        "Delete all CSS files",
+                        "Create a new Theme and set Base Theme to (None)",
+                        "It's not possible",
+                        "Uninstall OutSystems UI"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "What must an Email screen have in a web application?",
+                    options: [
+                        "Layout, Header, Menu, Footer blocks",
+                        "Only Email block",
+                        "Info Balloon block",
+                        "Pop-up Editor block"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "Which placeholders can a mobile Theme have in the layout block?",
+                    options: [
+                        "Breadcrumbs and Actions",
+                        "HeaderLeft, Title, HeaderRight, HeaderContent, Content, Bottom",
+                        "Only MainContent",
+                        "Header, Menu, Footer"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "What should you NOT delete in mobile Themes?",
+                    options: [
+                        "Any CSS",
+                        "Default events and actions relevant for screen purpose",
+                        "All placeholders",
+                        "The theme name"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "How do you set a different default Theme for your module?",
+                    options: [
+                        "Edit the database",
+                        "In Interface tab, select module, change Default Theme in properties",
+                        "Reinstall Service Studio",
+                        "Contact support"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "What is inherited when you create a new Theme from a base Theme?",
+                    options: [
+                        "Nothing is inherited",
+                        "CSS and layout structure",
+                        "Only database connections",
+                        "Server logic"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "Can you directly edit the CSS of an original OutSystems Theme?",
+                    options: [
+                        "Yes, always",
+                        "No, but you can create new styles with the same class names to override",
+                        "Only in production",
+                        "Only with special permissions"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "Which screen types require the Title placeholder in web applications?",
+                    options: [
+                        "Blank Screen and Email",
+                        "List Screen and Edit Screen",
+                        "Info Balloon and Pop-up Editor",
+                        "All screen types"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                },
+                {
+                    question: "What are Themes in OutSystems optimized for?",
+                    options: [
+                        "Database performance only",
+                        "Performance and working well with scaffolding and Screen Templates",
+                        "Server memory usage",
+                        "Network bandwidth"
+                    ],
+                    correct: 1,
+                    category: "Themes and Templates"
+                }
+            ],
+            styleSheets: [
+                {
+                    question: "What is the purpose of style sheets in OutSystems?",
+                    options: [
+                        "To define database schemas",
+                        "To define the visual presentation of your application",
+                        "To write server logic",
+                        "To configure integrations"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What is at the lowest level (first to be applied) in the style sheet hierarchy?",
+                    options: [
+                        "Inline styles",
+                        "System style sheet for Container widgets in the Grid",
+                        "Theme style sheet",
+                        "Screen style sheet"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What is at the highest level (last to be applied) in the style sheet hierarchy?",
+                    options: [
+                        "System style sheet",
+                        "Theme style sheet",
+                        "Inline styles in Attributes or Extended Properties",
+                        "Block style sheet"
+                    ],
+                    correct: 2,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What are the two scope levels for style sheets?",
+                    options: [
+                        "Local and Global",
+                        "Module-level and Screen/Block-level",
+                        "Client and Server",
+                        "Public and Private"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "Where should you place the @import CSS rule?",
+                    options: [
+                        "At the bottom of the stylesheet",
+                        "At the very top of the stylesheet",
+                        "Anywhere in the stylesheet",
+                        "@import is not supported"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What does the Theme style sheet include?",
+                    options: [
+                        "Only custom styles",
+                        "Main app styles and inherits from base theme if specified",
+                        "Only system styles",
+                        "JavaScript code"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "When should you use screen-level style sheets?",
+                    options: [
+                        "For all styling",
+                        "For styles specific to individual screens that override theme styles",
+                        "Never",
+                        "Only in Traditional Web"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What is the purpose of Block style sheets?",
+                    options: [
+                        "To style database entities",
+                        "To define styles specific to reusable blocks",
+                        "To configure servers",
+                        "To write logic"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "How many levels are in the complete style sheet hierarchy?",
+                    options: ["3", "5", "7", "10"],
+                    correct: 2,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What must be ensured when importing external style sheets?",
+                    options: [
+                        "They must be stored locally",
+                        "The URL must be publicly accessible to end-users' browsers",
+                        "They must be in a database",
+                        "They must be JavaScript files"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "Which style sheet contains Grid settings defined in Theme properties?",
+                    options: [
+                        "Block style sheet",
+                        "Theme extra style sheet",
+                        "System style sheet",
+                        "Screen style sheet"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What is the relationship between style sheets and themes?",
+                    options: [
+                        "They are unrelated",
+                        "Style sheets work together with Themes to control look and feel",
+                        "Themes replace style sheets",
+                        "Style sheets cannot be used with themes"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "Can you edit module-level styles in the Style Sheet Editor?",
+                    options: [
+                        "No, never",
+                        "Yes, by selecting the tab with the app name",
+                        "Only in production",
+                        "Only through code"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "What happens when multiple style rules conflict?",
+                    options: [
+                        "Application crashes",
+                        "The last style applied (highest in hierarchy) takes priority",
+                        "All styles are merged",
+                        "Random style is chosen"
+                    ],
+                    correct: 1,
+                    category: "Style Sheets"
+                },
+                {
+                    question: "Where do Styles Editor generated styles fall in the hierarchy?",
+                    options: [
+                        "At the bottom",
+                        "At the top",
+                        "Second from top, before inline styles",
+                        "They don't follow the hierarchy"
+                    ],
+                    correct: 2,
+                    category: "Style Sheets"
+                }
+            ]
+        };
+
+        // Quiz configuration based on requirements
+        const quizConfig = {
+            "Front-end Architecture": { count: 2, percentage: 8 },
+            "CSS Best Practices": { count: 3, percentage: 12 },
+            "CSS Classes and Variables": { count: 3, percentage: 12 },
+            "Using JavaScript Code": { count: 4, percentage: 16 },
+            "Patterns and Widgets": { count: 5, percentage: 20 },
+            "Blocks": { count: 2, percentage: 8 },
+            "Themes and Templates": { count: 3, percentage: 12 },
+            "Style Sheets": { count: 3, percentage: 12 }
+        };
+
+        let selectedQuestions = [];
+        let userAnswers = {};
+
+        // Shuffle array function
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Select random questions based on configuration
+        function selectQuestions() {
+            selectedQuestions = [];
+            
+            // Front-end Architecture
+            const frontendQ = shuffleArray(allQuestions.frontendArchitecture).slice(0, quizConfig["Front-end Architecture"].count);
+            selectedQuestions.push(...frontendQ);
+            
+            // CSS Best Practices
+            const cssBestQ = shuffleArray(allQuestions.cssBestPractices).slice(0, quizConfig["CSS Best Practices"].count);
+            selectedQuestions.push(...cssBestQ);
+            
+            // CSS Classes and Variables
+            const cssVarQ = shuffleArray(allQuestions.cssClassesVariables).slice(0, quizConfig["CSS Classes and Variables"].count);
+            selectedQuestions.push(...cssVarQ);
+            
+            // Using JavaScript Code
+            const jsQ = shuffleArray(allQuestions.usingJavaScript).slice(0, quizConfig["Using JavaScript Code"].count);
+            selectedQuestions.push(...jsQ);
+            
+            // Patterns and Widgets
+            const patternsQ = shuffleArray(allQuestions.patternsWidgets).slice(0, quizConfig["Patterns and Widgets"].count);
+            selectedQuestions.push(...patternsQ);
+            
+            // Blocks
+            const blocksQ = shuffleArray(allQuestions.blocks).slice(0, quizConfig["Blocks"].count);
+            selectedQuestions.push(...blocksQ);
+            
+            // Themes and Templates
+            const themesQ = shuffleArray(allQuestions.themesTemplates).slice(0, quizConfig["Themes and Templates"].count);
+            selectedQuestions.push(...themesQ);
+            
+            // Style Sheets
+            const stylesQ = shuffleArray(allQuestions.styleSheets).slice(0, quizConfig["Style Sheets"].count);
+            selectedQuestions.push(...stylesQ);
+            
+            // Shuffle the final array
+            selectedQuestions = shuffleArray(selectedQuestions);
+        }
+
+        // Render quiz questions
+        function renderQuiz() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            selectedQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card';
+                questionDiv.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${index + 1}</span>
+                        <span class="category-badge">${q.category}</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option">
+                                <input type="radio" name="q${index}" id="q${index}_${optIndex}" value="${optIndex}">
+                                <label for="q${index}_${optIndex}">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Handle form submission
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect answers
+            userAnswers = {};
+            let answeredCount = 0;
+            
+            selectedQuestions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                if (selected) {
+                    userAnswers[index] = parseInt(selected.value);
+                    answeredCount++;
+                }
+            });
+            
+            // Check if all questions are answered
+            if (answeredCount < selectedQuestions.length) {
+                alert(`Please answer all questions! You have answered ${answeredCount} out of ${selectedQuestions.length} questions.`);
+                return;
+            }
+            
+            // Calculate score
+            let correct = 0;
+            selectedQuestions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    correct++;
+                }
+            });
+            
+            const percentage = Math.round((correct / selectedQuestions.length) * 100);
+            
+            // Show results
+            showResults(correct, percentage);
+            
+            // Scroll to results
+            document.getElementById('answersSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Show results
+        function showResults(correct, percentage) {
+            const answersSection = document.getElementById('answersSection');
+            answersSection.classList.remove('hidden');
+            
+            // Score summary
+            const scoreSummary = document.getElementById('scoreSummary');
+            let passStatus = percentage >= 70 ? '🎉 Passed!' : '📚 Keep Studying!';
+            let passClass = percentage >= 70 ? 'passed' : 'failed';
+            
+            scoreSummary.innerHTML = `
+                <div class="score-summary ${passClass}">
+                    <h2>${passStatus}</h2>
+                    <p>You scored ${correct} out of ${selectedQuestions.length} questions (${percentage}%)</p>
+                </div>
+            `;
+            
+            // Answer details
+            const answersContainer = document.getElementById('answersContainer');
+            answersContainer.innerHTML = '';
+            
+            selectedQuestions.forEach((q, index) => {
+                const isCorrect = userAnswers[index] === q.correct;
+                const answerDiv = document.createElement('div');
+                answerDiv.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                answerDiv.innerHTML = `
+                    <div class="answer-question">
+                        <strong>Question ${index + 1}:</strong> ${q.question}
+                    </div>
+                    <div class="answer-detail">
+                        <div>
+                            <strong class="${isCorrect ? 'correct-answer' : 'your-answer'}">
+                                Your answer: ${q.options[userAnswers[index]]}
+                            </strong>
+                        </div>
+                        <div>
+                            <strong class="correct-answer">
+                                ${isCorrect ? '✓ Correct!' : `Correct answer: ${q.options[q.correct]}`}
+                            </strong>
+                        </div>
+                    </div>
+                `;
+                
+                answersContainer.appendChild(answerDiv);
+            });
+        }
+
+        // Reset quiz
+        function resetQuiz() {
+            if (confirm('Are you sure you want to reset the quiz? This will generate a new set of questions.')) {
+                userAnswers = {};
+                document.getElementById('answersSection').classList.add('hidden');
+                document.getElementById('quizForm').reset();
+                selectQuestions();
+                renderQuiz();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Initialize quiz on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            selectQuestions();
+            renderQuiz();
+        });
+
+        // Update progress bar as user answers questions
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                let answeredCount = 0;
+                selectedQuestions.forEach((q, index) => {
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    if (selected) answeredCount++;
+                });
+                
+                const percentage = (answeredCount / selectedQuestions.length) * 100;
+                document.getElementById('progressBar').style.width = percentage + '%';
+            }
+        });
+    </script>
+</body>
+</html>
